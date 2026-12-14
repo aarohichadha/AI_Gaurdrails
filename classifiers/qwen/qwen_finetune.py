@@ -92,6 +92,7 @@ def train_and_evaluate(
         encoded = tokenizer(full, truncation=True, max_length=max_length)
         prompt_tokens = tokenizer(prompt, add_special_tokens=False)["input_ids"]
         prompt_length = min(len(prompt_tokens), len(encoded["input_ids"]))
+        # Ignore prompt tokens in the loss; supervise only the answer suffix.
         encoded["labels"] = [-100] * prompt_length + encoded["input_ids"][prompt_length:]
         return encoded
 
