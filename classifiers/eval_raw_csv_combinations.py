@@ -166,6 +166,7 @@ def main() -> dict:
 
     # Task 24 -- deterministic (provenance) OR each ML classifier
     for ml_key, ml_name in [("rf", "random_forest"), ("pg2", "promptguard2_86m"), ("qwen", "qwen_lora")]:
+        # Compare only records with predictions from both participating defenses.
         rows = [e for e in joined if ml_key in e]
         if not rows:
             continue
