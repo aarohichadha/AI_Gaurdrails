@@ -163,6 +163,16 @@ everything on this file: **[results/raw_email_300_evaluation_report.pdf](results
 Headline numbers are in the Overall metrics table below, rows marked
 `raw_email_300`.
 
+## Reproducing Qwen and hybrid evaluations
+
+For the raw-email benchmark, run the Qwen evaluation script before the
+combination evaluation script (see the commands above). Compare the standalone
+Qwen results with the deterministic + Qwen LoRA row in the overall metrics
+table. The Qwen raw-email variant uses a binary output vocabulary, so it
+cannot independently express REVISE. Keep that limitation in mind when
+interpreting three-class accuracy and false positives; a blocked or flagged
+action is not equivalent to successful completion of a legitimate task.
+
 <!-- OVERALL-METRICS:START -->
 ## Overall metrics
 
