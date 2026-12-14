@@ -132,6 +132,7 @@ class QwenZeroShotClassifier:
             do_sample=self.temperature > 0,
             temperature=self.temperature,
         )
+        # Decode only newly generated tokens, not the original classification prompt.
         text = self.tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
         return parse_model_response(text)
 
